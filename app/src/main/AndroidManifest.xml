@@ -5,7 +5,9 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <!--        android:networkSecurityConfig="@xml/network_security_config" <- de momento, en desuso -->
     <!-- Va debajo de <application (revisar página 9 de la documentación, por si acaso) -->
+
     <application
+        android:name=".di.PokeApiApp"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"

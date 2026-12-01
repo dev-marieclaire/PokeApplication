@@ -4,7 +4,9 @@ import android.app.Application
 import android.content.Context
 import com.example.pokeapi.data.local.TokenManager
 import com.example.pokeapi.data.remote.NetworkModule
+import com.example.pokeapi.data.repository.AuthRepository
 
+// Página 19
 class AppContainer(context: Context)
 {
     val tokenManager = TokenManager(context)
