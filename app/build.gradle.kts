@@ -53,6 +53,8 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.androidx.navigation.common.ktx)
+    implementation(libs.androidx.room.ktx)
     implementation(libs.play.services.cloud.messaging)
     implementation(libs.play.services.games.v2)
     testImplementation(libs.junit)
