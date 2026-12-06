@@ -28,6 +28,8 @@ import com.example.pokeapi.ui.screens.auth.LoginScreenView
 import com.example.pokeapi.ui.screens.auth.LoginViewModel
 import com.example.pokeapi.ui.screens.auth.RegisterScreenView
 import com.example.pokeapi.ui.screens.auth.RegisterViewModel
+import com.example.pokeapi.ui.screens.pokemon.PokemonListView
+import com.example.pokeapi.ui.screens.pokemon.PokemonListViewModel
 import com.example.pokeapi.ui.screens.splash.SplashScreenView
 import com.example.pokeapi.ui.screens.splash.SplashViewModel
 import kotlinx.serialization.Serializable
@@ -107,6 +109,17 @@ fun PokeTrainerNavigation(container: AppContainer)
                         viewModel = registerViewModel,
                         onLoggedIn = { navigator.replaceAll(MyPokemon) },
                         onGoBack = { navigator.goBack() }
+                    )
+                }
+
+                entry<MyPokemon>
+                {
+                    val myPokemonViewModel: PokemonListViewModel = viewModel(
+                        factory = PokemonListViewModel.factory(container.pokemonRepository)
+                    )
+
+                    PokemonListView(
+                        viewModel = myPokemonViewModel
                     )
                 }
             }

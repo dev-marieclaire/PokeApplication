@@ -41,6 +41,6 @@ fun TypeChipPreview()
         Modifier,
         { Text("Fuego") },
         color = fireTypeChip,
-        borderColor = Color(0xFF000000)
+        borderColor = Color(0x00000000)
     )
 }
