@@ -31,7 +31,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.pokeapi.R
 
-
 @Composable
 fun RegisterScreenView(
     modifier: Modifier = Modifier,
@@ -47,10 +46,16 @@ fun RegisterScreenView(
 
     RegisterScreenContent(
         name = state.name,
+        nameError = state.nameError,
         email = state.email,
+        emailError = state.emailError,
         region = state.region,
+        regionError = state.regionError,
         password = state.password,
+        passwordError = state.passwordError,
         passwdConfirmation = state.passwd_confirmation,
+        passwdConfirmationError = state.passwdConfirmationError,
+        errorMessage = state.errorMessage,
         onNameChange = viewModel::onNameChange,
         onEmailChange = viewModel::onEmailChange,
         onRegionChange = viewModel::onRegionChange,
@@ -67,10 +72,16 @@ fun RegisterScreenContent(
     modifier: Modifier = Modifier,
     // Variables, SOLO LECTURA
     name: String,
+    nameError: String?,
     email: String,
+    emailError: String?,
     region: String,
+    regionError: String?,
     password: String,
+    passwordError: String?,
     passwdConfirmation: String,
+    passwdConfirmationError: String?,
+    errorMessage: String?,
     // Elevaciones de estado.
     onNameChange: (String) -> Unit,
     onEmailChange: (String) -> Unit,
@@ -108,8 +119,10 @@ fun RegisterScreenContent(
                 onValueChange = onNameChange,
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
+                isError = nameError != null,
                 label = { Text("Nombre") },
-                placeholder = { Text("Ingrese el nombre aquí.") }
+                placeholder = { Text("Ingrese el nombre aquí.") },
+                supportingText = { nameError?.let { Text(it) } }
             )
 
             OutlinedTextField(
@@ -117,8 +130,10 @@ fun RegisterScreenContent(
                 onValueChange = onEmailChange,
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
+                isError = emailError != null,
                 label = { Text("Correo electrónico") },
-                placeholder = { Text("Ingrese correo electrónico aquí") }
+                placeholder = { Text("Ingrese correo electrónico aquí") },
+                supportingText = { emailError?.let { Text(it) } }
             )
 
             OutlinedTextField(
@@ -126,8 +141,10 @@ fun RegisterScreenContent(
                 onValueChange = onRegionChange,
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
+                isError = regionError != null,
                 label = { Text("Región") },
-                placeholder = { Text("Esto debería ser un dropdown menu") }
+                placeholder = { Text("Esto debería ser un dropdown menu") },
+                supportingText = { regionError?.let { Text(it) } }
             )
 
             OutlinedTextField(
@@ -135,9 +152,11 @@ fun RegisterScreenContent(
                 onValueChange = onPasswordChange,
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
+                isError = passwordError != null,
                 visualTransformation = PasswordVisualTransformation(),
                 label = { Text("Contraseña") },
-                placeholder = { Text("Ingrese contraseña aquí.") }
+                placeholder = { Text("Ingrese contraseña aquí.") },
+                supportingText = { passwordError?.let { Text(it) } }
             )
 
             OutlinedTextField(
@@ -145,10 +164,16 @@ fun RegisterScreenContent(
                 onValueChange = onPasswdConfirmationChange,
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
+                isError = passwdConfirmationError != null,
                 visualTransformation = PasswordVisualTransformation(),
                 label = { Text("Confirmar contraseña") },
-                placeholder = { Text("Ingrese su contraseña de nuevo.") }
+                placeholder = { Text("Ingrese su contraseña de nuevo.") },
+                supportingText = { passwdConfirmationError?.let { Text(it) } }
             )
+
+            errorMessage?.let {
+                Text(text = it, color = androidx.compose.material3.MaterialTheme.colorScheme.error)
+            }
 
             Button(onClick = onRegister, modifier = Modifier.fillMaxWidth())
             { Text("Registrarse") }
@@ -171,10 +196,16 @@ fun RegisterScreenViewPreview()
         RegisterScreenContent(
             modifier = Modifier.fillMaxSize(),
             name = name,
+            nameError = null,
             email = email,
+            emailError = null,
             region = region,
+            regionError = null,
             password = password,
+            passwordError = null,
             passwdConfirmation = passwdConfirmation,
+            passwdConfirmationError = null,
+            errorMessage = null,
             onNameChange = { name = it },
             onEmailChange = { email = it },
             onRegionChange = { region = it },

@@ -20,7 +20,8 @@ data class LoginUiState(
     val isLoading: Boolean = false,
     val isLoggedIn: Boolean = false,
     val errorMessage: String? = null,
-) {
+)
+{
     val emailError: String?
         get() = when {
             email.isBlank() -> "El correo no debe estar vacío."
@@ -46,11 +47,11 @@ class LoginViewModel(private val repository: AuthRepository) : ViewModel() {
     fun onEmailChange(email: String) = _uiState.update { it.copy(email = email) }
     fun onPasswordChange(password: String) = _uiState.update { it.copy(password = password) }
 
-    fun onLoginClick() {
-        if (_uiState.value.validateForm()) executeLogin()
-    }
+    fun onLoginClick()
+    { if (_uiState.value.validateForm()) executeLogin() }
 
-    private fun executeLogin() {
+    private fun executeLogin()
+    {
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, errorMessage = null) }
             val result = repository.login(_uiState.value.email, _uiState.value.password)
@@ -58,7 +59,8 @@ class LoginViewModel(private val repository: AuthRepository) : ViewModel() {
         }
     }
 
-    private fun handleLoginResult(result: ApiResult<TrainerDto>) {
+    private fun handleLoginResult(result: ApiResult<TrainerDto>)
+    {
         when (result) {
             is ApiResult.Success -> _uiState.update {
                 it.copy(isLoading = false, isLoggedIn = true)

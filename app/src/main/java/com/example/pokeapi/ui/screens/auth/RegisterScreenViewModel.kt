@@ -27,6 +27,14 @@ data class RegisterUiState(
     val errorMessage: String? = null,
 )
 {
+    val nameError: String?
+        get() = when
+        {
+            name.isBlank() -> "El nombre no debe estar vacío."
+            name.length < 3 -> "El nombre debe contener al menos 3 carácteres."
+            else -> null
+        }
+
     val emailError: String?
         get() = when
         {
@@ -35,11 +43,18 @@ data class RegisterUiState(
             else -> null
         }
 
+    val regionError: String?
+        get() = when
+        {
+            region.isBlank() -> "La region no puede estar vacía."
+            else -> null
+        }
+
     val passwordError: String?
         get() = when
         {
             password.isBlank() -> "La contraseña no debe estar vacía."
-            password.length >= 8 -> "La contraseña debe contener al menos 8 carácteres."
+            password.length < 8 -> "La contraseña debe contener al menos 8 carácteres."
             else -> null
         }
 
@@ -47,7 +62,7 @@ data class RegisterUiState(
         get() = when
         {
             passwd_confirmation.isBlank() -> "La contraseña no debe estar vacía."
-            passwd_confirmation == password -> "Las contraseñas deben coincidir."
+            passwd_confirmation != password -> "Las contraseñas deben coincidir."
             else -> null
         }
 

@@ -19,6 +19,19 @@ import retrofit2.http.POST
 import retrofit2.http.Path
 import retrofit2.http.Query
 
+
+// https://medium.com/@filjoseph/understanding-endpoints-in-programming-8c00a6299c72
+// Un endpoint es una URL que un servicio o aplicación usa para comunicarse con otros
+// sistemas, fuera o dentro del internet, pero dentro de una red interna.
+// Es el tunel por el que envían peticiones y reciben respuestas.
+// Dentro del contexto de una API, un endpoint es una dirección en la que se pueden
+// destinar recursos.
+
+// https://www.redhat.com/en/topics/api/what-is-a-rest-api
+// https://www.ibm.com/es-es/think/topics/rest-apis
+// Una API REST o API RESTful es una API que se ajusta a los principios de diseño del
+// estilo arquitectónico REST, no es un protocolo o estándar. Los métodos GET, POST,
+// PUT, DELETE, etc. existen por este diseño.
 interface PokeApiService
 {
     @POST("register")
@@ -28,7 +41,7 @@ interface PokeApiService
     @POST("logout")
     suspend fun logout(): MessageResponse
 
-    // CRUD entrenador
+    // Endpoints para entrenadores
     @GET("trainers")
     suspend fun getTrainers(@Query("page") page: Int = 1): PageResponse<TrainerDto>
 
@@ -46,7 +59,7 @@ interface PokeApiService
         @Path("id") id: Int
     ): MessageResponse
 
-    // CRUD mis pokemones
+    // Endpoints para pokemones
     @GET("pokemons")
     suspend fun getMyPokemon(
         @Query("page") page: Int = 1
@@ -66,7 +79,7 @@ interface PokeApiService
     suspend fun updatePokemon(
         @Path("id") id: Int,
         @Body body: UpdatePokemonRequest
-    )
+    ): DataResponse<PokemonDto>
 
     @DELETE("pokemons/{id}")
     suspend fun deletePokemon(
