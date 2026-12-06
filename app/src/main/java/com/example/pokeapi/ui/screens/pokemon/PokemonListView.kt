@@ -1,18 +1,18 @@
 package com.example.pokeapi.ui.screens.pokemon
 
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.BottomAppBar
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -22,6 +22,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.pokeapi.data.remote.dto.PokemonDto
+import com.example.pokeapi.ui.components.PokemonCard
 
 @Composable
 fun PokemonListView(
@@ -31,7 +33,7 @@ fun PokemonListView(
 {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
 
-    Scaffold()
+    Scaffold(modifier)
     { padding ->
         when (state.isLoading) {
             true -> CircularProgressIndicator()
@@ -39,7 +41,8 @@ fun PokemonListView(
                 Modifier.fillMaxSize().padding(padding),
                 state.selectedType,
                 viewModel::onSelectedTypeChange,
-                state.currentPokemonTypes
+                state.currentPokemonTypes,
+                state.filteredPokemons
             )
         }
     }
@@ -50,25 +53,42 @@ fun PokemonListViewContent(
     modifier: Modifier = Modifier,
     selectedPokemonType: String,
     onSelectedPokemonTypeChange: (String) -> Unit,
-    availablePokemonTypes: List<String> = emptyList()
+    availablePokemonTypes: List<String> = emptyList(),
+    pokemonList: List<PokemonDto> = emptyList()
 )
 {
-    Box(modifier.padding(8.dp))
+    Column(modifier.padding(8.dp))
     {
-        Row(Modifier.fillMaxWidth())
+        LazyRow(Modifier.fillMaxWidth())
         {
-            FilterChip(
-                selected = selectedPokemonType == everyAvaiablePokemon,
-                onClick = { onSelectedPokemonTypeChange(everyAvaiablePokemon) },
-                label = { Text(everyAvaiablePokemon) }
-            )
+            item(everyAvaiablePokemon)
+            {
+                FilterChip(
+                    selected = selectedPokemonType == everyAvaiablePokemon,
+                    onClick = { onSelectedPokemonTypeChange(everyAvaiablePokemon) },
+                    label = { Text(everyAvaiablePokemon) }
+                )
+            }
             // ViewModel debe tener una variable "Selected Pokemon"
-            availablePokemonTypes.forEach()
+            items(availablePokemonTypes)
             { item ->
                 FilterChip(
                     selected = selectedPokemonType == item,
                     onClick = { onSelectedPokemonTypeChange(item) },
                     label = { Text(item) }
+                )
+            }
+        }
+
+        LazyColumn()
+        {
+            items(pokemonList)
+            { item ->
+                PokemonCard(
+                    Modifier.fillMaxWidth(),
+                    item.nombre,
+                    item.nivel,
+                    item.tipo.split(",").map(String::trim)
                 )
             }
         }
