@@ -5,6 +5,8 @@ import android.content.Context
 import com.example.pokeapi.data.local.TokenManager
 import com.example.pokeapi.data.remote.NetworkModule
 import com.example.pokeapi.data.repository.AuthRepository
+import com.example.pokeapi.data.repository.PokemonRepository
+import com.example.pokeapi.data.repository.TrainerRepository
 
 // Página 19
 class AppContainer(context: Context)
@@ -13,8 +15,8 @@ class AppContainer(context: Context)
     private val api = NetworkModule.createApi(tokenManager)
 
     val authRepository = AuthRepository(api, tokenManager) // respositorio del login
-//    val trainerRepository = TrainerRepository(api)
-//    val pokemonRepository = PokemonRepositry(api)
+    val trainerRepository = TrainerRepository(api) // Repositorio del entrenador
+    val pokemonRepository = PokemonRepository(api) // Repositorio de los pokemones
 }
 
 class PokeApiApp : Application()
