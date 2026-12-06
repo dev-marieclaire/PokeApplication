@@ -24,18 +24,19 @@ import com.example.pokeapi.ui.theme.primary
 fun PokemonCard(
     modifier: Modifier = Modifier,
     name: String,
+    imageURL: String?,
     level: Int,
     typeList: List<String> // Creo que es mejor reconsiderar el enum mapeado.
 )
 {
     ElevatedCard(modifier.padding(12.dp))
     {
-        Row(Modifier.fillMaxWidth())
+        Row(Modifier.fillMaxWidth().padding(12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp))
         {
 //            PokeSprite
-            Box(Modifier.weight(1/3f).aspectRatio(1f)) // Placeholder
+            PokemonSprite(Modifier.weight(1/3f).aspectRatio(1f), imageURL, name)
 
-            Column(Modifier.weight(1f).padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp))
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp))
             {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween)
                 {
@@ -43,7 +44,10 @@ fun PokemonCard(
                     Text("Lvl. " + level.toString())
                 }
 
-                Row(Modifier.fillMaxWidth())
+                Row(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                )
                 {
                     typeList.forEach()
                     { type ->
@@ -75,6 +79,7 @@ fun PokemonCardPreview()
         PokemonCard(
             Modifier.fillMaxWidth(),
             "Bulbasur",
+            "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png",
             5,
             listOf("Planta", "Veneno")
         )
