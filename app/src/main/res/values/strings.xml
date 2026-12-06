@@ -1,3 +1,7 @@
 <resources>
     <string name="app_name">PokeApi</string>
+    <string name="device_name">android</string>
+    <string name="nav_team">Mi equipo</string>
+    <string name="nav_trainers">Entrenadores</string>
+    <string name="nav_profile">Mi perfil</string>
 </resources>
