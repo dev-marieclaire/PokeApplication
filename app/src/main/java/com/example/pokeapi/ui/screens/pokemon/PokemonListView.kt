@@ -1,5 +1,6 @@
 package com.example.pokeapi.ui.screens.pokemon
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -59,7 +60,7 @@ fun PokemonListViewContent(
 {
     Column(modifier.padding(8.dp))
     {
-        LazyRow(Modifier.fillMaxWidth())
+        LazyRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp))
         {
             item(everyAvaiablePokemon)
             {
@@ -87,6 +88,7 @@ fun PokemonListViewContent(
                 PokemonCard(
                     Modifier.fillMaxWidth(),
                     item.nombre,
+                    item.sprite_url,
                     item.nivel,
                     item.tipo.split(",").map(String::trim)
                 )
