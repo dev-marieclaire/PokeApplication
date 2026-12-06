@@ -66,7 +66,7 @@ interface PokeApiService
     suspend fun updatePokemon(
         @Path("id") id: Int,
         @Body body: UpdatePokemonRequest
-    )
+    ): DataResponse<PokemonDto>
 
     @DELETE("pokemons/{id}")
     suspend fun deletePokemon(
