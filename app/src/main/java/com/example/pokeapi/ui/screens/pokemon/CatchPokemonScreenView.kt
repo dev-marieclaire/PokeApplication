@@ -52,7 +52,7 @@ fun CatchPokemonScreenView(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
 
     CatchPokemonScreenViewContents(
-        modifier,
+        modifier.padding(8.dp),
         state.name,
         state.nameError,
         state.type,
@@ -93,7 +93,7 @@ fun CatchPokemonScreenViewContents(
                 modifier = Modifier.fillMaxWidth(),
                 onGetBack
             )
-            { Text("Capturar Pokémon") }
+            { Text("Editar Pokémon") }
         }
     )
     { padding ->
@@ -151,7 +151,7 @@ fun CatchPokemonScreenViewContents(
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp))
                 {
                     Icon(Icons.Default.CatchingPokemon, null)
-                    Text("Capturar")
+                    Text("Editar")
                 }
             }
         }

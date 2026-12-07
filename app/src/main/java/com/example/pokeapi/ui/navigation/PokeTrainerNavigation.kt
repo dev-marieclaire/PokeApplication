@@ -30,6 +30,10 @@ import com.example.pokeapi.ui.screens.auth.RegisterScreenView
 import com.example.pokeapi.ui.screens.auth.RegisterViewModel
 import com.example.pokeapi.ui.screens.pokemon.CatchPokemonScreenView
 import com.example.pokeapi.ui.screens.pokemon.CatchPokemonViewModel
+import com.example.pokeapi.ui.screens.pokemon.PokeDetailsScreenView
+import com.example.pokeapi.ui.screens.pokemon.PokeDetailsViewModel
+import com.example.pokeapi.ui.screens.pokemon.PokemonEditScreenView
+import com.example.pokeapi.ui.screens.pokemon.PokemonEditViewModel
 import com.example.pokeapi.ui.screens.pokemon.PokemonListView
 import com.example.pokeapi.ui.screens.pokemon.PokemonListViewModel
 import com.example.pokeapi.ui.screens.splash.SplashScreenView
@@ -122,7 +126,8 @@ fun PokeTrainerNavigation(container: AppContainer)
 
                     PokemonListView(
                         viewModel = myPokemonViewModel,
-                        onAddClick = { navigator.navigate(CreatePokemon) }
+                        onAddClick = { navigator.navigate(CreatePokemon) },
+                        onDetailsClick = { navigator.navigate(PokemonDetail(it)) }
                     )
                 }
 
@@ -135,6 +140,34 @@ fun PokeTrainerNavigation(container: AppContainer)
                     CatchPokemonScreenView(
                         viewModel = catchPokemonViewModel,
                         onGetBack = { navigator.goBack() }
+                    )
+                }
+
+                entry<PokemonDetail>
+                { key ->
+                    val pokeDetailsViewModel: PokeDetailsViewModel = viewModel(
+                        factory = PokeDetailsViewModel.factory(container.pokemonRepository, key.id)
+                    )
+
+                    PokeDetailsScreenView(
+                        viewModel = pokeDetailsViewModel,
+                        onGetBack = { navigator.goBack() },
+                        onEditView = { navigator.navigate(EditPokemon(key.id)) },
+                        onTrainerDetails = { }
+                    )
+                }
+
+                entry<EditPokemon>
+                { key ->
+                    val pokemonEditViewModel: PokemonEditViewModel = viewModel(
+                        factory = PokemonEditViewModel.factory(container.pokemonRepository)
+                    )
+
+                    PokemonEditScreenView(
+                        Modifier,
+                        pokemonEditViewModel,
+                        key.id,
+                        { navigator.replaceAll(MyPokemon) }
                     )
                 }
             }

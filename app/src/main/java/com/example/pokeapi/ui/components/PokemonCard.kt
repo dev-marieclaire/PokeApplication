@@ -23,13 +23,17 @@ import com.example.pokeapi.ui.theme.primary
 @Composable
 fun PokemonCard(
     modifier: Modifier = Modifier,
+    id: Int,
     name: String,
     imageURL: String?,
     level: Int,
-    typeList: List<String> // Creo que es mejor reconsiderar el enum mapeado.
+    typeList: List<String>, // Creo que es mejor reconsiderar el enum mapeado.,
+    onClick: (Int) -> Unit
 )
 {
-    ElevatedCard(modifier.padding(12.dp))
+    ElevatedCard(modifier = modifier,
+        onClick = { onClick(id) }
+    )
     {
         Row(Modifier.fillMaxWidth().padding(12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp))
         {
@@ -79,10 +83,12 @@ fun PokemonCardPreview()
     {
         PokemonCard(
             Modifier.fillMaxWidth(),
+            5,
             "Bulbasur",
             "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png",
             5,
-            listOf("Planta", "Veneno")
+            listOf("Planta", "Veneno"),
+            {}
         )
     }
 }

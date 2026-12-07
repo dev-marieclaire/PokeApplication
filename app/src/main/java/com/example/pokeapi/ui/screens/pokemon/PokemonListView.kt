@@ -65,7 +65,8 @@ fun PokemonListTopBar(
 fun PokemonListView(
     modifier: Modifier = Modifier,
     viewModel: PokemonListViewModel = viewModel(),
-    onAddClick: () -> Unit
+    onAddClick: () -> Unit,
+    onDetailsClick: (Int) -> Unit
 )
 {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -73,15 +74,16 @@ fun PokemonListView(
     when (state.isLoading) {
         true -> CircularProgressIndicator()
         else -> PokemonListViewContent(
-            Modifier
+            modifier
                 .fillMaxSize()
-                .padding(12.dp),
+                .padding(8.dp),
             state.isLoading,
             state.selectedType,
             state.currentPokemonTypes,
             state.filteredPokemons,
             viewModel::onSelectedTypeChange,
             onAddClick,
+            { onDetailsClick(it) },
             viewModel::onDeletePokemon,
             viewModel::load
         )
@@ -99,6 +101,7 @@ fun PokemonListViewContent(
     // Elevaciones de estado
     onSelectedPokemonTypeChange: (String) -> Unit,
     onAddClick: () -> Unit,
+    onDetailsClick: (Int) -> Unit,
     onDelete: (Int) -> Unit,
     onRefresh: () -> Unit
 )
@@ -157,7 +160,8 @@ fun PokemonListViewContent(
                         SwipeablePokeCard(
                             Modifier,
                             item,
-                            { onDelete(it) }
+                            { onDelete(it) },
+                            { onDetailsClick(it) }
                         )
                     }
                 }
@@ -181,6 +185,7 @@ fun PokemonListViewPreview()
             pokemonList = listOf(),
             onSelectedPokemonTypeChange = {},
             onAddClick = {},
+            {},
             {},
             {}
         )

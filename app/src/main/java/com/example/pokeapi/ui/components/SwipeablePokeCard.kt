@@ -28,7 +28,8 @@ import com.example.pokeapi.data.remote.dto.PokemonDto
 fun SwipeablePokeCard(
     modifier: Modifier = Modifier,
     pokemon: PokemonDto,
-    onDelete: (Int) -> Unit
+    onDelete: (Int) -> Unit,
+    onDetailsClick: (Int) -> Unit
 )
 {
     val dismissState = rememberSwipeToDismissBoxState(
@@ -67,10 +68,12 @@ fun SwipeablePokeCard(
     {
         PokemonCard(
             modifier.fillMaxSize(),
+            pokemon.id,
             pokemon.nombre,
             pokemon.sprite_url,
             pokemon.nivel,
-            pokemon.tipo.split(",").map(String::trim)
+            pokemon.tipo.split(",").map(String::trim),
+            onClick = { onDetailsClick(it) }
         )
     }
 }
