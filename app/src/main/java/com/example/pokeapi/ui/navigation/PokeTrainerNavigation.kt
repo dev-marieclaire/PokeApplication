@@ -28,6 +28,8 @@ import com.example.pokeapi.ui.screens.auth.LoginScreenView
 import com.example.pokeapi.ui.screens.auth.LoginViewModel
 import com.example.pokeapi.ui.screens.auth.RegisterScreenView
 import com.example.pokeapi.ui.screens.auth.RegisterViewModel
+import com.example.pokeapi.ui.screens.pokemon.CatchPokemonScreenView
+import com.example.pokeapi.ui.screens.pokemon.CatchPokemonViewModel
 import com.example.pokeapi.ui.screens.pokemon.PokemonListView
 import com.example.pokeapi.ui.screens.pokemon.PokemonListViewModel
 import com.example.pokeapi.ui.screens.splash.SplashScreenView
@@ -119,7 +121,20 @@ fun PokeTrainerNavigation(container: AppContainer)
                     )
 
                     PokemonListView(
-                        viewModel = myPokemonViewModel
+                        viewModel = myPokemonViewModel,
+                        onAddClick = { navigator.navigate(CreatePokemon) }
+                    )
+                }
+
+                entry<CreatePokemon>
+                {
+                    val catchPokemonViewModel: CatchPokemonViewModel = viewModel(
+                        factory = CatchPokemonViewModel.factory(container.pokemonRepository)
+                    )
+
+                    CatchPokemonScreenView(
+                        viewModel = catchPokemonViewModel,
+                        onGetBack = { navigator.goBack() }
                     )
                 }
             }

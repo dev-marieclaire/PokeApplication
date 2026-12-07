@@ -34,7 +34,8 @@ fun PokemonCard(
         Row(Modifier.fillMaxWidth().padding(12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp))
         {
 //            PokeSprite
-            PokemonSprite(Modifier.weight(1/3f).aspectRatio(1f), imageURL, name)
+            if (imageURL != null) PokemonSprite(Modifier.weight(1/3f).aspectRatio(1f), imageURL, name)
+            else Box(Modifier.weight(1/3f).aspectRatio(1f))
 
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp))
             {

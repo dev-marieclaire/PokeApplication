@@ -35,7 +35,7 @@ class SplashViewModel(private val repository: AuthRepository) : ViewModel()
     }
 
     fun onLoggedChange(newLogged: Boolean) = _uiState.update { it.copy(isLoggedIn = newLogged) }
-    fun onLoadingChange(newLoading: Boolean) = _uiState.update { it.copy(loading = newLoading) }
+    fun onLoadingChange(loading: Boolean) = _uiState.update { it.copy(loading = loading) }
 
     private suspend fun checkSession()
     {

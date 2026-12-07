@@ -6,6 +6,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.pokeapi.data.ApiResult
+import com.example.pokeapi.data.remote.dto.MessageResponse
 import com.example.pokeapi.data.remote.dto.PageResponse
 import com.example.pokeapi.data.remote.dto.PokemonDto
 import com.example.pokeapi.data.repository.AuthRepository
@@ -94,6 +95,13 @@ class PokemonListViewModel(private val repository: PokemonRepository) : ViewMode
         }
     }
 
+    fun removePokemonById(id: Int) = _uiState.update()
+    {
+        it.copy(
+            pokemons = it.pokemons.filterNot { it.id == id } // Lista nueva de pokemons, exceptuando al que coincide en ID.
+        )
+    }
+
     fun handleMyPokemonLoadResult(result: ApiResult<PageResponse<PokemonDto>>)
     {
         when (result)
@@ -104,6 +112,31 @@ class PokemonListViewModel(private val repository: PokemonRepository) : ViewMode
     }
 
     fun onSelectedTypeChange(type: String) = _uiState.update { it.copy(selectedType = type) }
+
+    fun onDeletePokemon(id: Int)
+    {
+        viewModelScope.launch {
+            val result = repository.deletePokemon(id)
+
+            handlePokemonDeleteResult(result, id)
+        }
+    }
+
+    fun deletePokemon(id: Int) = _uiState.update()
+    {
+        it.copy(
+            pokemons = it.pokemons.filterNot { it.id == id } // Genera una nueva lista pero sin el pokemon con el ID pasado como parámetro.
+        )
+    }
+
+    fun handlePokemonDeleteResult(result: ApiResult<MessageResponse>, id: Int)
+    {
+        when (result)
+        {
+            is ApiResult.Success -> deletePokemon(id)
+            is ApiResult.Error -> _uiState.update { it.copy(isLoading = false, error = result.message) }
+        }
+    }
 
     companion object
     {
